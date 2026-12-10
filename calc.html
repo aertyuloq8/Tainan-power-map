@@ -11,70 +11,233 @@
       --non-blue: #2E86C1;
       --bg-gray: #f0f2f5;
       --danger-red: #ff4d4f;
+      --peak-red: #EF4444;
+      --semi-amber: #F59E0B;
+      --off-green: #10B981;
     }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+      padding: 10px;
       background-color: var(--bg-gray);
       color: #333;
       margin: 0;
     }
     .container {
-      max-width: 500px;
+      max-width: 520px;
       margin: auto;
       background: white;
-      padding: 18px;
+      padding: 16px;
       border-radius: 14px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     }
-    
-    /* 頁籤 */
+
+    /* 主頁籤 (手機 360px 不換行不溢出) */
     .tabs {
       display: flex;
-      margin-bottom: 15px;
+      gap: 3px;
+      margin-bottom: 14px;
       background: #e9ecef;
-      border-radius: 8px;
-      padding: 4px;
+      border-radius: 9px;
+      padding: 3px;
     }
     .tab {
       flex: 1;
+      min-width: 0;
       text-align: center;
-      padding: 10px;
+      padding: 9px 3px;
       cursor: pointer;
-      border-radius: 6px;
-      color: #666;
+      border-radius: 7px;
+      color: #555;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: all 0.2s;
+      user-select: none;
     }
     .tab.active {
       background: white;
       color: var(--line-green);
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
-    
+
+    /* 次頁籤 / 分段切換 */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 4px;
+    }
+    .sub-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 6px;
+      cursor: pointer;
+      border-radius: 6px;
+      color: #64748b;
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .sub-tab.active {
+      background: white;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      flex: 1;
+      min-width: 80px;
+      text-align: center;
+      padding: 7px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn.active {
+      background: #ecfdf5;
+      border-color: var(--line-green);
+      color: #15803d;
+    }
+
     /* 表單 */
     .form-group { margin-bottom: 12px; }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .form-row-2 .form-group,
+    .form-row-3 .form-group { margin-bottom: 0; }
     label {
       display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
+      margin-bottom: 5px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #495057;
     }
     input, select {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border: 1px solid #ced4da;
       border-radius: 8px;
       box-sizing: border-box;
-      font-size: 16px;
+      font-size: 15.5px;
       background: #fff;
     }
     input:focus, select:focus {
       border-color: var(--line-green);
       outline: none;
     }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+    .input-clear-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-width: 0;
+    }
+    .input-clear-wrap input { padding-right: 30px; }
+    .input-clear-btn {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: #cbd5e1;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .input-clear-btn:active { background: #94a3b8; }
+    .input-clear-btn.show { display: flex; }
+
+    /* 快捷小按鈕 */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .chip {
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .chip:active { background: #e2e8f0; }
+
+    /* 碼表列 */
+    .stopwatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .sw-display {
+      flex: 1;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .sw-btn {
+      padding: 6px 11px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+    .sw-start { background: #0284c7; }
+    .sw-stop { background: #ef4444; }
+    .sw-reset { background: #64748b; }
 
     /* 錯誤提示 */
     .alert-box {
@@ -91,39 +254,39 @@
 
     .btn-calc {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       background: var(--line-green);
       color: white;
       border: none;
       border-radius: 8px;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: bold;
-      margin-top: 14px;
+      margin-top: 12px;
       cursor: pointer;
     }
     .btn-calc:active { background: #179b3c; }
-    
+
     /* 結果卡片 */
-    #result-area {
-      margin-top: 20px;
+    #result-area, .result-card {
+      margin-top: 16px;
       display: none;
       background: #fff;
       border: 1px solid #e9ecef;
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
     }
     .card-header {
       text-align: center;
       border-bottom: 1px dashed #dee2e6;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
     }
     .card-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--line-green);
     }
     .card-price {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: bold;
       color: var(--danger-red);
       margin: 4px 0;
@@ -133,29 +296,31 @@
       color: #888;
       font-weight: normal;
     }
-    
+
     /* 統計資訊方塊 */
     .info-box {
       background: #f8f9fa;
       border-radius: 8px;
-      padding: 12px;
-      margin: 12px 0;
-      font-size: 14px;
+      padding: 11px 12px;
+      margin: 10px 0;
+      font-size: 13.5px;
     }
     .row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       margin-bottom: 6px;
+      gap: 8px;
     }
     .row:last-child { margin-bottom: 0; }
     .row b { color: var(--non-blue); }
-    
+
     /* 明細區塊 */
     .detail-title {
       font-size: 13px;
       font-weight: bold;
       color: #6c757d;
-      margin: 16px 0 8px 4px;
+      margin: 14px 0 8px 2px;
     }
     .tier-box {
       background: #fff;
@@ -187,13 +352,309 @@
     }
     .tag-summer { background: var(--summer-orange); }
     .tag-non { background: var(--non-blue); }
-    
+
+    /* 電價表專用樣式 */
+    .rate-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .rate-table th {
+      background: #f8fafc;
+      color: #334155;
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 700;
+    }
+    .rate-table th:first-child { text-align: left; }
+    .rate-table td {
+      padding: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .rate-table td:first-child { text-align: left; }
+    .rate-table tr:last-child td { border-bottom: none; }
+    .tier-main { font-weight: 700; color: #0f172a; font-size: 13px; }
+    .tier-bi { font-size: 11px; color: #64748b; margin-top: 1px; }
+    .price-summer { color: #c2410c; font-weight: 700; }
+    .price-non { color: #0369a1; font-weight: 700; }
+
+    /* 時間電價卡片與 24 小時色條 */
+    .rule-banner {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .season-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .season-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+    .season-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 600;
+    }
+    .timeline-bar {
+      display: flex;
+      height: 18px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .tl-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+    }
+    .tl-peak { background: var(--peak-red); }
+    .tl-semi { background: var(--semi-amber); color: #fff; }
+    .tl-off  { background: var(--off-green); }
+    .timeline-ticks {
+      position: relative;
+      height: 16px;
+      margin-top: 3px;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      color: #64748b;
+    }
+    .tl-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .tl-tick.tick-start { left: 0; transform: none; }
+    .tl-tick.tick-end { right: 0; left: auto; transform: none; }
+    .tou-list { display: flex; flex-direction: column; gap: 6px; }
+    .tou-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border-radius: 6px;
+      gap: 6px;
+    }
+    .tou-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-peak { background: var(--peak-red); }
+    .dot-semi { background: var(--semi-amber); }
+    .dot-off  { background: var(--off-green); }
+    .tou-price { font-weight: 700; white-space: nowrap; color: #0f172a; }
+    .warn-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* 電表勘驗單頁流程樣式 */
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 12px 0 8px 0;
+    }
+    .step-header:first-child { margin-top: 2px; }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--line-green);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .wiring-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .wiring-btn {
+      padding: 8px 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .wiring-btn.active {
+      background: #ecfdf5;
+      border-color: var(--line-green);
+      color: #15803d;
+      box-shadow: 0 1px 4px rgba(29, 180, 70, 0.15);
+    }
+    details.adv-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+    }
+    details.adv-box summary {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.adv-box summary::-webkit-details-marker { display: none; }
+    details.adv-box summary::after { content: "▾"; font-size: 12px; color: #64748b; }
+    details.adv-box[open] summary::after { content: "▴"; }
+    .adv-inner { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+    .theory-card {
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 13px 12px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .theory-muted {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+    .theory-big {
+      font-size: 30px;
+      font-weight: 800;
+      color: #15803d;
+      margin: 2px 0;
+    }
+    .theory-sub {
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .ref-chip {
+      background: #fff;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 5px 2px;
+      font-size: 11px;
+      color: #166534;
+      cursor: pointer;
+    }
+    .ref-chip b { display: block; font-size: 12px; color: #0f172a; margin-top: 1px; }
+
+    /* 勘驗誤差狀態標籤 */
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .st-ok { background: #dcfce7; color: #166534; }
+    .st-warn { background: #fef3c7; color: #92400e; }
+    .st-bad { background: #fee2e2; color: #991b1b; }
+    .formula-box {
+      font-size: 11.5px;
+      color: #64748b;
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .ct-box {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+    .ct-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+    .ct-inline input { padding: 7px 8px; font-size: 13.5px; }
+    .ct-btn {
+      padding: 7px 10px;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
     .hidden { display: none !important; }
     .footer-note {
       font-size: 12px;
-      color: #adb5bd;
+      color: #94a3b8;
       text-align: center;
-      margin-top: 20px;
+      margin-top: 18px;
       line-height: 1.5;
     }
   </style>
@@ -204,62 +665,238 @@
   <div class="tabs">
     <div id="tab-bill" class="tab active" onclick="switchTab('bill')">💰 電費試算</div>
     <div id="tab-avg" class="tab" onclick="switchTab('avg')">📊 日均試算</div>
+    <div id="tab-rates" class="tab" onclick="switchTab('rates')">📃 電價表</div>
+    <div id="tab-meter" class="tab" onclick="switchTab('meter')">🔧 勘驗試算</div>
   </div>
 
-  <div class="form-group">
-    <label for="bill-type">🏢 用電種類</label>
-    <select id="bill-type">
-      <option value="HOME">🏠 住家 (非營業)</option>
-      <option value="BIZ">🏢 營業 (小商店)</option>
-      <option value="TEMP">⚡ 臨時電</option>
-    </select>
+  <!-- ========================================================= -->
+  <!-- 分頁 1 & 2：電費試算 / 日均試算                             -->
+  <!-- ========================================================= -->
+  <div id="calc-section">
+    <div class="form-group">
+      <label for="bill-type">🏢 用電種類</label>
+      <select id="bill-type">
+        <option value="HOME">🏠 住家 (非營業)</option>
+        <option value="BIZ">🏢 營業 (小商店)</option>
+        <option value="TEMP">⚡ 臨時電</option>
+      </select>
+    </div>
+
+    <!-- 模式一：輸入總度數 -->
+    <div id="form-bill">
+      <div class="form-group">
+        <label for="b-kwh">⚡ 用電度數</label>
+        <input type="number" id="b-kwh" inputmode="decimal" min="0" step="any" placeholder="請輸入總度數">
+      </div>
+      <div class="form-group">
+        <label for="b-start">📅 起始日期</label>
+        <input type="date" id="b-start">
+      </div>
+      <div class="form-group">
+        <label for="b-end">📅 結束日期</label>
+        <input type="date" id="b-end">
+      </div>
+    </div>
+
+    <!-- 模式二：輸入電表指數 -->
+    <div id="form-avg" class="hidden">
+      <div class="form-group">
+        <label for="a-lastIdx">📖 上次指數</label>
+        <input type="number" id="a-lastIdx" inputmode="decimal" min="0" step="any" placeholder="上次電表讀數">
+      </div>
+      <div class="form-group">
+        <label for="a-currIdx">📖 本次指數</label>
+        <input type="number" id="a-currIdx" inputmode="decimal" min="0" step="any" placeholder="本次電表讀數">
+      </div>
+      <div class="form-group">
+        <label for="a-lastDate">📅 上次日期</label>
+        <input type="date" id="a-lastDate">
+      </div>
+      <div class="form-group">
+        <label for="a-currDate">📅 本次日期</label>
+        <input type="date" id="a-currDate">
+      </div>
+    </div>
+
+    <div id="error-box" class="alert-box"></div>
+
+    <button class="btn-calc" onclick="runCalculation()">🚀 立即計算結果</button>
+
+    <div id="result-area"></div>
   </div>
 
-  <!-- 模式一：輸入總度數 -->
-  <div id="form-bill">
-    <div class="form-group">
-      <label for="b-kwh">⚡ 用電度數</label>
-      <input type="number" id="b-kwh" inputmode="decimal" min="0" step="any" placeholder="請輸入總度數">
+  <!-- ========================================================= -->
+  <!-- 分頁 3：電價表（累進電價 + 住商型簡易時間電價）            -->
+  <!-- ========================================================= -->
+  <div id="panel-rates" class="hidden">
+    <div class="sub-tabs">
+      <div id="subtab-prog" class="sub-tab active" onclick="switchRateView('prog')">📊 累進電價</div>
+      <div id="subtab-tou" class="sub-tab" onclick="switchRateView('tou')">⏰ 簡易時間電價</div>
     </div>
-    <div class="form-group">
-      <label for="b-start">📅 起始日期</label>
-      <input type="date" id="b-start">
+
+    <!-- 子視圖 A：表燈非時間（累進）電價 -->
+    <div id="rate-view-prog">
+      <div class="pill-row">
+        <button id="pill-HOME" class="pill-btn active" onclick="selectRateCat('HOME')">🏠 住宅</button>
+        <button id="pill-BIZ" class="pill-btn" onclick="selectRateCat('BIZ')">🏢 營業</button>
+        <button id="pill-TEMP" class="pill-btn" onclick="selectRateCat('TEMP')">⚡ 臨時電</button>
+      </div>
+      <div class="rate-table-wrap">
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>用電級距<br><span style="font-weight:400;font-size:11px;color:#64748b;">(每月 / 雙月)</span></th>
+              <th>🌞 夏月<br><span style="font-weight:400;font-size:11px;color:#c2410c;">6/1–9/30</span></th>
+              <th>🌬️ 非夏月<br><span style="font-weight:400;font-size:11px;color:#0369a1;">10/1–5/31</span></th>
+            </tr>
+          </thead>
+          <tbody id="prog-rate-tbody"></tbody>
+        </table>
+      </div>
+      <div class="formula-box">
+        📌 以上單位皆為 <b>元／度（含 5% 營業稅）</b>。一般住宅與小商店多為隔月抄表（雙月計算），各級距度數上限自動加倍。
+      </div>
     </div>
-    <div class="form-group">
-      <label for="b-end">📅 結束日期</label>
-      <input type="date" id="b-end">
+
+    <!-- 子視圖 B：住商型簡易時間電價 -->
+    <div id="rate-view-tou" class="hidden">
+      <div class="pill-row">
+        <button id="pill-tou2" class="pill-btn active" onclick="selectTouPlan('tou2')">⚡ 二段式時間電價</button>
+        <button id="pill-tou3" class="pill-btn" onclick="selectTouPlan('tou3')">🔥 三段式時間電價</button>
+      </div>
+
+      <div class="rule-banner">
+        💡 <b>住商型簡易時間電價共通規則（含 5% 稅）：</b><br>
+        • 基本電費：每戶每月 <b>75.00 元</b>（免訂契約容量）<br>
+        • 假日規範：<b>週六、週日及離峰日全日離峰</b><br>
+        • 超量加收：每月總用電逾 <b>2,000 度</b>（雙月 4,000 度），超過部分每度加收 <b>1.04 元</b>
+      </div>
+
+      <div id="tou-cards-container"></div>
+
+      <div class="warn-note">
+        ⚠️ <b>申請注意事項：</b>非夏月平日 <b>11:00–14:00</b> 為午間離峰時段；選用時間電價後，<b>1 年內不得申請改回累進電價</b>，建議評估用電時段比例後再選用。
+      </div>
     </div>
   </div>
 
-  <!-- 模式二：輸入電表指數 -->
-  <div id="form-avg" class="hidden">
-    <div class="form-group">
-      <label for="a-lastIdx">📖 上次指數</label>
-      <input type="number" id="a-lastIdx" inputmode="decimal" min="0" step="any" placeholder="上次電表讀數">
+  <!-- ========================================================= -->
+  <!-- 分頁 4：電表勘驗（一頁三步驟流線型，預設常數 Kh=7.2）      -->
+  <!-- ========================================================= -->
+  <div id="panel-meter" class="hidden">
+    <div class="step-header"><span class="step-num">1</span> 電表規格（相制與常數 Kh）</div>
+    <div class="wiring-grid">
+      <button type="button" id="wbtn-1P2W" class="wiring-btn" onclick="selectWiring('1P2W')">1φ2W</button>
+      <button type="button" id="wbtn-1P3W" class="wiring-btn active" onclick="selectWiring('1P3W')">1φ3W</button>
+      <button type="button" id="wbtn-3P3W" class="wiring-btn" onclick="selectWiring('3P3W')">3φ3W</button>
+      <button type="button" id="wbtn-3P4W" class="wiring-btn" onclick="selectWiring('3P4W')">3φ4W</button>
     </div>
+
     <div class="form-group">
-      <label for="a-currIdx">📖 本次指數</label>
-      <input type="number" id="a-currIdx" inputmode="decimal" min="0" step="any" placeholder="本次電表讀數">
+      <label for="m-kh">⚙️ 電表常數 Kh（Wh/轉，常見 7.2）</label>
+      <input type="number" id="m-kh" inputmode="decimal" min="0" step="any" value="7.2" oninput="updateInspectionLive()" placeholder="例：7.2">
+      <div class="chip-row">
+        <button type="button" class="chip" onclick="setValAndUpdate('m-kh', 7.2)">7.2</button>
+        <button type="button" class="chip" onclick="setValAndUpdate('m-kh', 3.6)">3.6</button>
+        <button type="button" class="chip" onclick="setValAndUpdate('m-kh', 2.4)">2.4</button>
+        <button type="button" class="chip" onclick="setValAndUpdate('m-kh', 1.8)">1.8</button>
+        <button type="button" class="chip" onclick="setValAndUpdate('m-kh', 1.2)">1.2</button>
+        <button type="button" class="chip" onclick="setValAndUpdate('m-kh', 1)">1</button>
+        <button type="button" class="chip" onclick="setValAndUpdate('m-kh', 14.4)">14.4</button>
+        <button type="button" class="chip" onclick="setValAndUpdate('m-kh', 24)">24</button>
+      </div>
     </div>
-    <div class="form-group">
-      <label for="a-lastDate">📅 上次日期</label>
-      <input type="date" id="a-lastDate">
+
+    <div class="step-header"><span class="step-num">2</span> 勾表量測（電壓 / 電流）</div>
+    <div id="phase-dynamic-inputs"></div>
+
+    <details id="insp-adv" class="adv-box">
+      <summary id="insp-adv-summary">⚙️ 進階設定（功因 PF: 1.00 ｜ 倍率: 1x）</summary>
+      <div class="adv-inner">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="p-pf">📐 功率因數 PF (cosθ)</label>
+            <input type="number" id="p-pf" inputmode="decimal" min="0.01" max="1" step="0.01" value="1.00" oninput="updateInspectionLive()">
+            <div class="chip-row">
+              <button type="button" class="chip" onclick="setValAndUpdate('p-pf', 1.00)">1.0</button>
+              <button type="button" class="chip" onclick="setValAndUpdate('p-pf', 0.90)">0.9</button>
+              <button type="button" class="chip" onclick="setValAndUpdate('p-pf', 0.85)">0.85</button>
+              <button type="button" class="chip" onclick="setValAndUpdate('p-pf', 0.80)">0.8</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="p-mult">✖️ 綜合倍率（CT×PT）</label>
+            <input type="number" id="p-mult" inputmode="decimal" min="0" step="any" value="1" oninput="updateInspectionLive()">
+          </div>
+        </div>
+
+        <div id="clamp-side-wrap" class="form-group hidden">
+          <label for="p-clamp-side">🔌 勾表量測位置（倍率 &gt; 1 時）</label>
+          <select id="p-clamp-side" onchange="updateInspectionLive()">
+            <option value="secondary">勾表夾電表二次側（預設，計算轉速用表側電流）</option>
+            <option value="primary">勾表夾 CT 一次側／總線（將自動除以倍率換算表側轉速）</option>
+          </select>
+        </div>
+
+        <div class="ct-box">
+          <div style="font-size:12px;font-weight:600;color:#475569;">🔧 比流器 (CT) 倍率快算（選填）</div>
+          <div class="ct-inline">
+            <input type="number" id="ct-primary" inputmode="decimal" min="1" placeholder="一次側 A (例 200)">
+            <span style="font-weight:700;color:#64748b;">/</span>
+            <input type="number" id="ct-secondary" inputmode="decimal" min="1" value="5" placeholder="二次側 (預設 5)">
+            <button type="button" class="ct-btn" onclick="applyCtMultiplier()">套用倍率</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- 即時理論轉速標準卡片 -->
+    <div id="insp-theory-card" class="theory-muted">
+      請輸入上方的 <b>勾表電流</b>，系統將自動算出量測功率與<b>理論轉 1 圈標準秒數</b>。
     </div>
-    <div class="form-group">
-      <label for="a-currDate">📅 本次日期</label>
-      <input type="date" id="a-currDate">
+
+    <div class="step-header"><span class="step-num">3</span> 實測秒數比對誤差</div>
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="m-rev">🔄 實測圈數 N</label>
+        <input type="number" id="m-rev" inputmode="decimal" min="0" step="any" value="1" oninput="updateInspectionLive()">
+        <div class="chip-row">
+          <button type="button" class="chip" onclick="setValAndUpdate('m-rev', 1)">1圈</button>
+          <button type="button" class="chip" onclick="setValAndUpdate('m-rev', 3)">3圈</button>
+          <button type="button" class="chip" onclick="setValAndUpdate('m-rev', 5)">5圈</button>
+          <button type="button" class="chip" onclick="setValAndUpdate('m-rev', 10)">10圈</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="m-sec">⏱️ 實測秒數 t（秒）</label>
+        <input type="number" id="m-sec" inputmode="decimal" min="0" step="any" oninput="updateInspectionLive()" placeholder="手動填或用碼表">
+      </div>
+    </div>
+
+    <div class="stopwatch-bar">
+      <span style="font-size:12px;color:#64748b;font-weight:600;">⏱️ 碼表</span>
+      <span id="sw-display" class="sw-display">0.00 秒</span>
+      <button type="button" id="sw-toggle-btn" class="sw-btn sw-start" onclick="toggleStopwatch()">開始計時</button>
+      <button type="button" class="sw-btn sw-reset" onclick="resetStopwatch()">歸零</button>
+    </div>
+
+    <div id="insp-error-box" class="alert-box"></div>
+    <div id="insp-error-card" class="result-card"></div>
+
+    <div id="footer-meter" class="warn-note" style="margin-top:14px;">
+      <b>📌 現場勘驗注意備註（上述計算僅供初步參考）：</b>
+      <ul style="margin:6px 0 0 18px;padding:0;line-height:1.55;">
+        <li><b>功率因數（PF）影響：</b>一般勾表僅測得電壓×電流（視在功率），遇馬達、壓縮機或變頻設備（PF &lt; 1.0）時，未調整 PF 會高估理論功率而誤判電表偏慢。</li>
+        <li><b>高低負載與負載波動：</b>極輕載受轉盤起動／摩擦特性影響誤差較明顯；若設備在測秒期間間歇啟停（如冷氣／電熱器），亦會造成偏差。建議於負載穩定時連續量測 3～5 圈，減少按碼表誤差。</li>
+        <li><b>不平衡與諧波干擾：</b>三相各相電流差異過大或變頻諧波較高時，勾表粗估之準確度會下降。</li>
+        <li><b>以專業儀器實測為準：</b>本頁僅供現場快速篩查趨勢，實際電表準確度判定仍應以檢定合格之標準表或電力分析儀（瓦特計）實測為準。</li>
+      </ul>
     </div>
   </div>
 
-  <div id="error-box" class="alert-box"></div>
-
-  <button class="btn-calc" onclick="runCalculation()">🚀 立即計算結果</button>
-
-  <div id="result-area"></div>
-
-  <div class="footer-note">
-    費率依據：114年10月1日實施版本<br>
-    ※ 試算結果僅供參考，實際金額以台電帳單為準。
+  <div id="footer-tariff" class="footer-note">
+    費率依據：114年10月1日實施版本（115年維持適用）<br>
+    ※ 試算結果僅供參考，實際金額以正式帳單為準。
   </div>
 </div>
 
@@ -267,8 +904,12 @@
 
 <script>
   let currentMode = 'bill';
+  let currentRateView = 'prog';
+  let currentRateCat = 'HOME';
+  let currentTouPlan = 'tou2';
+  let currentWiring = '1P3W';
 
-  // 台電固定分段級距與各級費率
+  // 固定分段級距與各級費率（雙月度數上限，114年10月1日實施版本）
   const CONFIG = {
     HOME: { 
       name: "🏠 住家試算", 
@@ -287,6 +928,99 @@
       tiers: [660, 1400, 3000, 6000], 
       summer: [4.336, 6.016, 7.136, 11.328, 11.888], 
       nonSummer: [3.648, 4.960, 5.776, 8.896, 9.328] 
+    }
+  };
+
+  // 住商型簡易時間電價（114年10月1日實施版本，含 5% 營業稅）
+  const TOU_DATA = {
+    tou2: {
+      summer: {
+        title: "🌞 夏月 (6/1 – 9/30)",
+        badge: "二段式",
+        badgeColor: "#E67E22",
+        segments: [
+          { type: "off",  pct: 37.5, label: "離峰" },   // 00–09 (9h)
+          { type: "peak", pct: 62.5, label: "尖峰" }    // 09–24 (15h)
+        ],
+        ticks: [
+          { text: "00", cls: "tick-start" },
+          { text: "09", pct: 37.5 },
+          { text: "24", cls: "tick-end" }
+        ],
+        rows: [
+          { type: "peak", name: "平日尖峰", time: "週一～五 09:00–24:00", price: "5.16 元/度" },
+          { type: "off",  name: "離峰時段", time: "週一～五 00:00–09:00、六日全日", price: "2.06 元/度" }
+        ]
+      },
+      nonSummer: {
+        title: "🌬️ 非夏月 (10/1 – 次年 5/31)",
+        badge: "二段式",
+        badgeColor: "#2E86C1",
+        segments: [
+          { type: "off",  pct: 25,     label: "離" },    // 00–06 (6h)
+          { type: "peak", pct: 20.833, label: "尖" },    // 06–11 (5h)
+          { type: "off",  pct: 12.5,   label: "離" },    // 11–14 (3h)
+          { type: "peak", pct: 41.667, label: "尖峰" }   // 14–24 (10h)
+        ],
+        ticks: [
+          { text: "00", cls: "tick-start" },
+          { text: "06", pct: 25 },
+          { text: "11", pct: 45.833 },
+          { text: "14", pct: 58.333 },
+          { text: "24", cls: "tick-end" }
+        ],
+        rows: [
+          { type: "peak", name: "平日尖峰", time: "週一～五 06:00–11:00、14:00–24:00", price: "4.93 元/度" },
+          { type: "off",  name: "離峰時段", time: "週一～五 00:00–06:00、11:00–14:00、六日全日", price: "1.99 元/度" }
+        ]
+      }
+    },
+    tou3: {
+      summer: {
+        title: "🌞 夏月 (6/1 – 9/30)",
+        badge: "三段式",
+        badgeColor: "#E67E22",
+        segments: [
+          { type: "off",  pct: 37.5,   label: "離峰" },   // 00–09 (9h)
+          { type: "semi", pct: 29.167, label: "半尖" },   // 09–16 (7h)
+          { type: "peak", pct: 25,     label: "尖峰" },   // 16–22 (6h)
+          { type: "semi", pct: 8.333,  label: "半" }      // 22–24 (2h)
+        ],
+        ticks: [
+          { text: "00", cls: "tick-start" },
+          { text: "09", pct: 37.5 },
+          { text: "16", pct: 66.667 },
+          { text: "22", pct: 91.667 },
+          { text: "24", cls: "tick-end" }
+        ],
+        rows: [
+          { type: "peak", name: "平日尖峰",   time: "週一～五 16:00–22:00", price: "7.13 元/度" },
+          { type: "semi", name: "平日半尖峰", time: "週一～五 09:00–16:00、22:00–24:00", price: "4.69 元/度" },
+          { type: "off",  name: "離峰時段",   time: "週一～五 00:00–09:00、六日全日", price: "2.06 元/度" }
+        ]
+      },
+      nonSummer: {
+        title: "🌬️ 非夏月 (10/1 – 次年 5/31)",
+        badge: "三段式 (無尖峰)",
+        badgeColor: "#2E86C1",
+        segments: [
+          { type: "off",  pct: 25,     label: "離" },     // 00–06 (6h)
+          { type: "semi", pct: 20.833, label: "半" },     // 06–11 (5h)
+          { type: "off",  pct: 12.5,   label: "離" },     // 11–14 (3h)
+          { type: "semi", pct: 41.667, label: "半尖峰" }  // 14–24 (10h)
+        ],
+        ticks: [
+          { text: "00", cls: "tick-start" },
+          { text: "06", pct: 25 },
+          { text: "11", pct: 45.833 },
+          { text: "14", pct: 58.333 },
+          { text: "24", cls: "tick-end" }
+        ],
+        rows: [
+          { type: "semi", name: "平日半尖峰", time: "週一～五 06:00–11:00、14:00–24:00", price: "4.48 元/度" },
+          { type: "off",  name: "離峰時段",   time: "週一～五 00:00–06:00、11:00–14:00、六日全日", price: "1.99 元/度" }
+        ]
+      }
     }
   };
 
@@ -321,12 +1055,19 @@
     document.getElementById('a-lastDate').value = pastStr;
   }
 
+  function applyUrlModeParam() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const mode = urlParams.get('mode');
+    if (['bill', 'avg', 'rates', 'meter'].includes(mode)) {
+      switchTab(mode);
+    }
+  }
+
   // LIFF 初始化
   async function initLiff() {
     try {
       await liff.init({ liffId: "2009264862-yWLlZr8z" });
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('mode') === 'avg') switchTab('avg');
+      applyUrlModeParam();
     } catch (err) {
       console.warn("LIFF 未啟用或載入失敗，維持單機運作:", err);
     }
@@ -334,22 +1075,35 @@
 
   function switchTab(mode) {
     currentMode = mode;
-    document.getElementById('tab-bill').classList.toggle('active', mode === 'bill');
-    document.getElementById('tab-avg').classList.toggle('active', mode === 'avg');
-    document.getElementById('form-bill').classList.toggle('hidden', mode === 'avg');
-    document.getElementById('form-avg').classList.toggle('hidden', mode === 'bill');
-    document.getElementById('result-area').style.display = 'none';
-    clearError();
+    ['bill', 'avg', 'rates', 'meter'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('active', mode === t);
+    });
+
+    const isCalc = (mode === 'bill' || mode === 'avg');
+    document.getElementById('calc-section').classList.toggle('hidden', !isCalc);
+    document.getElementById('panel-rates').classList.toggle('hidden', mode !== 'rates');
+    document.getElementById('panel-meter').classList.toggle('hidden', mode !== 'meter');
+    document.getElementById('footer-tariff').classList.toggle('hidden', mode === 'meter');
+
+    if (isCalc) {
+      document.getElementById('form-bill').classList.toggle('hidden', mode === 'avg');
+      document.getElementById('form-avg').classList.toggle('hidden', mode === 'bill');
+      document.getElementById('result-area').style.display = 'none';
+      clearError();
+    } else if (mode === 'rates') {
+      renderProgRates();
+      renderTouCards();
+    }
   }
 
-  function showError(msg) {
-    const errBox = document.getElementById('error-box');
+  function showError(msg, boxId = 'error-box') {
+    const errBox = document.getElementById(boxId);
     errBox.innerHTML = `⚠️ ${msg}`;
     errBox.style.display = 'block';
   }
 
-  function clearError() {
-    const errBox = document.getElementById('error-box');
+  function clearError(boxId = 'error-box') {
+    const errBox = document.getElementById(boxId);
     errBox.style.display = 'none';
     errBox.innerHTML = '';
   }
@@ -488,8 +1242,467 @@
     resultArea.scrollIntoView({ behavior: 'smooth' });
   }
 
+  // =========================================================
+  // 電價表繪製邏輯
+  // =========================================================
+  function switchRateView(view) {
+    currentRateView = view;
+    document.getElementById('subtab-prog').classList.toggle('active', view === 'prog');
+    document.getElementById('subtab-tou').classList.toggle('active', view === 'tou');
+    document.getElementById('rate-view-prog').classList.toggle('hidden', view !== 'prog');
+    document.getElementById('rate-view-tou').classList.toggle('hidden', view !== 'tou');
+  }
+
+  function selectRateCat(cat) {
+    currentRateCat = cat;
+    ['HOME', 'BIZ', 'TEMP'].forEach(c => {
+      document.getElementById('pill-' + c).classList.toggle('active', c === cat);
+    });
+    renderProgRates();
+  }
+
+  function renderProgRates() {
+    const cfg = CONFIG[currentRateCat];
+    const decimals = (currentRateCat === 'TEMP') ? 3 : 2;
+    let html = "";
+    for (let i = 0; i < cfg.summer.length; i++) {
+      const biLimit = cfg.tiers[i] || null;
+      const biPrev = cfg.tiers[i - 1] || 0;
+      const mLimit = biLimit ? Math.round(biLimit / 2) : null;
+      const mPrev = Math.round(biPrev / 2);
+
+      const monthlyTxt = mLimit === null
+        ? `${mPrev + 1} 度以上`
+        : (i === 0 ? `1～${mLimit} 度` : `${mPrev + 1}～${mLimit} 度`);
+      const biTxt = biLimit === null
+        ? `雙月 ${biPrev + 1} 度以上`
+        : (i === 0 ? `雙月 1～${biLimit} 度` : `雙月 ${biPrev + 1}～${biLimit} 度`);
+
+      html += `
+        <tr>
+          <td>
+            <div class="tier-main">${monthlyTxt}</div>
+            <div class="tier-bi">${biTxt}</div>
+          </td>
+          <td class="price-summer">$${cfg.summer[i].toFixed(decimals)}</td>
+          <td class="price-non">$${cfg.nonSummer[i].toFixed(decimals)}</td>
+        </tr>
+      `;
+    }
+    document.getElementById('prog-rate-tbody').innerHTML = html;
+  }
+
+  function selectTouPlan(plan) {
+    currentTouPlan = plan;
+    document.getElementById('pill-tou2').classList.toggle('active', plan === 'tou2');
+    document.getElementById('pill-tou3').classList.toggle('active', plan === 'tou3');
+    renderTouCards();
+  }
+
+  function renderSeasonCard(s) {
+    const segHtml = s.segments.map(seg =>
+      `<div class="tl-seg tl-${seg.type}" style="width:${seg.pct}%;">${seg.label}</div>`
+    ).join('');
+    const tickHtml = s.ticks.map(tk => {
+      if (tk.cls) return `<span class="tl-tick ${tk.cls}">${tk.text}</span>`;
+      return `<span class="tl-tick" style="left:${tk.pct}%;">${tk.text}</span>`;
+    }).join('');
+    const rowsHtml = s.rows.map(r => `
+      <div class="tou-item">
+        <div class="tou-left">
+          <span class="dot dot-${r.type}"></span>
+          <div>
+            <div style="font-weight:700;color:#1e293b;">${r.name}</div>
+            <div style="font-size:11.5px;color:#64748b;">${r.time}</div>
+          </div>
+        </div>
+        <div class="tou-price">${r.price}</div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="season-card">
+        <div class="season-title">
+          <span>${s.title}</span>
+          <span class="season-badge" style="background:${s.badgeColor};">${s.badge}</span>
+        </div>
+        <div class="timeline-bar">${segHtml}</div>
+        <div class="timeline-ticks">${tickHtml}</div>
+        <div class="tou-list">${rowsHtml}</div>
+      </div>
+    `;
+  }
+
+  function renderTouCards() {
+    const plan = TOU_DATA[currentTouPlan];
+    document.getElementById('tou-cards-container').innerHTML =
+      renderSeasonCard(plan.summer) + renderSeasonCard(plan.nonSummer);
+  }
+
+  // =========================================================
+  // 電表勘驗單頁即時流線計算（預設 Kh = 7.2）
+  // =========================================================
+  function selectWiring(w) {
+    currentWiring = w;
+    ['1P2W', '1P3W', '3P3W', '3P4W'].forEach(k => {
+      document.getElementById('wbtn-' + k).classList.toggle('active', k === w);
+    });
+    renderPhaseInputs();
+    updateInspectionLive();
+  }
+
+  function setVal(id, v) {
+    document.getElementById(id).value = v;
+    syncAllClearButtons();
+  }
+
+  function enhanceClearableInputs(root = document) {
+    const inputs = root.querySelectorAll('input[type="number"]');
+    inputs.forEach(inp => {
+      if (inp.dataset.clearEnhanced === '1') return;
+      inp.dataset.clearEnhanced = '1';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'input-clear-wrap';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'input-clear-btn';
+      btn.setAttribute('aria-label', '清除');
+      btn.title = '清除';
+      btn.textContent = '×';
+      wrap.appendChild(btn);
+
+      const sync = () => {
+        btn.classList.toggle('show', inp.value.trim() !== '');
+      };
+      inp._syncClearBtn = sync;
+      inp.addEventListener('input', sync);
+      inp.addEventListener('change', sync);
+
+      btn.addEventListener('click', () => {
+        inp.value = '';
+        sync();
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.focus();
+      });
+      sync();
+    });
+  }
+
+  function syncAllClearButtons() {
+    document.querySelectorAll('input[type="number"]').forEach(inp => {
+      if (typeof inp._syncClearBtn === 'function') inp._syncClearBtn();
+    });
+  }
+
+  function setValAndUpdate(id, v) {
+    setVal(id, v);
+    updateInspectionLive();
+  }
+
+  function set3p4wVolts(v) {
+    ['ph-va', 'ph-vb', 'ph-vc'].forEach(id => setVal(id, v));
+    updateInspectionLive();
+  }
+
+  function parseOptionalNumber(id) {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    const raw = el.value.trim();
+    if (raw === '') return null;
+    const n = parseFloat(raw);
+    return isNaN(n) ? NaN : n;
+  }
+
+  function renderPhaseInputs() {
+    const w = currentWiring;
+    const box = document.getElementById('phase-dynamic-inputs');
+    if (w === '1P2W') {
+      box.innerHTML = `
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="ph-v">⚡ 電壓 V (V)</label>
+            <input type="number" id="ph-v" inputmode="decimal" min="0" step="any" value="220" oninput="updateInspectionLive()">
+            <div class="chip-row">
+              <button type="button" class="chip" onclick="setValAndUpdate('ph-v', 110)">110V</button>
+              <button type="button" class="chip" onclick="setValAndUpdate('ph-v', 220)">220V</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ph-i">🔌 電流 I (A)</label>
+            <input type="number" id="ph-i" inputmode="decimal" min="0" step="any" placeholder="勾表電流" oninput="updateInspectionLive()">
+          </div>
+        </div>
+      `;
+    } else if (w === '1P3W') {
+      box.innerHTML = `
+        <div class="form-row-2">
+          <div class="form-group"><label for="ph-v1">L1 電壓 V₁ (V)</label><input type="number" id="ph-v1" inputmode="decimal" min="0" step="any" value="110" oninput="updateInspectionLive()"></div>
+          <div class="form-group"><label for="ph-i1">L1 電流 I₁ (A)</label><input type="number" id="ph-i1" inputmode="decimal" min="0" step="any" placeholder="L1 勾表電流" oninput="updateInspectionLive()"></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group"><label for="ph-v2">L2 電壓 V₂ (V)</label><input type="number" id="ph-v2" inputmode="decimal" min="0" step="any" value="110" oninput="updateInspectionLive()"></div>
+          <div class="form-group"><label for="ph-i2">L2 電流 I₂ (A)</label><input type="number" id="ph-i2" inputmode="decimal" min="0" step="any" placeholder="L2 勾表電流" oninput="updateInspectionLive()"></div>
+        </div>
+      `;
+    } else if (w === '3P3W') {
+      box.innerHTML = `
+        <div class="form-group">
+          <label for="ph-vl">⚡ 線間電壓 V_L (V)</label>
+          <input type="number" id="ph-vl" inputmode="decimal" min="0" step="any" value="220" oninput="updateInspectionLive()">
+          <div class="chip-row">
+            <button type="button" class="chip" onclick="setValAndUpdate('ph-vl', 220)">220V</button>
+            <button type="button" class="chip" onclick="setValAndUpdate('ph-vl', 380)">380V</button>
+            <button type="button" class="chip" onclick="setValAndUpdate('ph-vl', 440)">440V</button>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group"><label for="ph-ia">電流 I_A (A)</label><input type="number" id="ph-ia" inputmode="decimal" min="0" step="any" placeholder="必填" oninput="updateInspectionLive()"></div>
+          <div class="form-group"><label for="ph-ib">I_B (選填)</label><input type="number" id="ph-ib" inputmode="decimal" min="0" step="any" placeholder="平均用" oninput="updateInspectionLive()"></div>
+          <div class="form-group"><label for="ph-ic">I_C (選填)</label><input type="number" id="ph-ic" inputmode="decimal" min="0" step="any" placeholder="平均用" oninput="updateInspectionLive()"></div>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="font-size:12px;font-weight:600;color:#475569;">各相對中性點電壓 V_N (V)</span>
+          <div class="chip-row" style="margin-top:0;">
+            <button type="button" class="chip" onclick="set3p4wVolts(110)">全設 110V</button>
+            <button type="button" class="chip" onclick="set3p4wVolts(220)">全設 220V</button>
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group"><label for="ph-va">V_A</label><input type="number" id="ph-va" inputmode="decimal" min="0" step="any" value="220" oninput="updateInspectionLive()"></div>
+          <div class="form-group"><label for="ph-vb">V_B</label><input type="number" id="ph-vb" inputmode="decimal" min="0" step="any" value="220" oninput="updateInspectionLive()"></div>
+          <div class="form-group"><label for="ph-vc">V_C</label><input type="number" id="ph-vc" inputmode="decimal" min="0" step="any" value="220" oninput="updateInspectionLive()"></div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group"><label for="ph-ia">I_A (A)</label><input type="number" id="ph-ia" inputmode="decimal" min="0" step="any" placeholder="必填" oninput="updateInspectionLive()"></div>
+          <div class="form-group"><label for="ph-ib">I_B (A)</label><input type="number" id="ph-ib" inputmode="decimal" min="0" step="any" placeholder="留白=平衡" oninput="updateInspectionLive()"></div>
+          <div class="form-group"><label for="ph-ic">I_C (A)</label><input type="number" id="ph-ic" inputmode="decimal" min="0" step="any" placeholder="留白=平衡" oninput="updateInspectionLive()"></div>
+        </div>
+      `;
+    }
+    enhanceClearableInputs(box);
+  }
+
+  function applyCtMultiplier() {
+    clearError('insp-error-box');
+    const pri = parseOptionalNumber('ct-primary');
+    const sec = parseOptionalNumber('ct-secondary');
+    if (pri === null || isNaN(pri) || pri <= 0 || sec === null || isNaN(sec) || sec <= 0) {
+      showError('請輸入正確的 CT 一次側與二次側電流比（例：200 / 5）。', 'insp-error-box');
+      return;
+    }
+    document.getElementById('p-mult').value = pri / sec;
+    syncAllClearButtons();
+    updateInspectionLive();
+  }
+
+  function computeClampPowerKva() {
+    const w = currentWiring;
+    if (w === '1P2W') {
+      const v = parseOptionalNumber('ph-v');
+      const i = parseOptionalNumber('ph-i');
+      if (v === null || isNaN(v) || v <= 0 || i === null || isNaN(i) || i <= 0) return null;
+      return (v * i) / 1000;
+    }
+    if (w === '1P3W') {
+      const v1 = parseOptionalNumber('ph-v1') || 0;
+      const i1 = parseOptionalNumber('ph-i1') || 0;
+      const v2 = parseOptionalNumber('ph-v2') || 0;
+      const i2 = parseOptionalNumber('ph-i2') || 0;
+      if (isNaN(v1) || isNaN(i1) || isNaN(v2) || isNaN(i2)) return null;
+      const s = ((v1 * i1) + (v2 * i2)) / 1000;
+      return s > 0 ? s : null;
+    }
+    if (w === '3P3W') {
+      const vl = parseOptionalNumber('ph-vl');
+      const ia = parseOptionalNumber('ph-ia');
+      const ib = parseOptionalNumber('ph-ib');
+      const ic = parseOptionalNumber('ph-ic');
+      if (vl === null || isNaN(vl) || vl <= 0 || ia === null || isNaN(ia) || ia <= 0) return null;
+      const list = [ia];
+      if (ib !== null && !isNaN(ib) && ib >= 0) list.push(ib);
+      if (ic !== null && !isNaN(ic) && ic >= 0) list.push(ic);
+      const avgI = list.reduce((a, b) => a + b, 0) / list.length;
+      return (Math.sqrt(3) * vl * avgI) / 1000;
+    }
+    const va = parseOptionalNumber('ph-va');
+    const vb = parseOptionalNumber('ph-vb');
+    const vc = parseOptionalNumber('ph-vc');
+    const ia = parseOptionalNumber('ph-ia');
+    let ib = parseOptionalNumber('ph-ib');
+    let ic = parseOptionalNumber('ph-ic');
+    if ([va, vb, vc, ia].some(x => x === null || isNaN(x) || x <= 0)) return null;
+    if (ib === null || isNaN(ib)) ib = ia;
+    if (ic === null || isNaN(ic)) ic = ia;
+    const s = ((va * ia) + (vb * ib) + (vc * ic)) / 1000;
+    return s > 0 ? s : null;
+  }
+
+  // 內建碼表
+  let swRunning = false;
+  let swStartTs = 0;
+  let swElapsedMs = 0;
+  let swTimer = null;
+
+  function toggleStopwatch() {
+    const btn = document.getElementById('sw-toggle-btn');
+    if (!swRunning) {
+      swRunning = true;
+      swStartTs = Date.now() - swElapsedMs;
+      btn.textContent = '停止帶入';
+      btn.className = 'sw-btn sw-stop';
+      swTimer = setInterval(() => {
+        swElapsedMs = Date.now() - swStartTs;
+        document.getElementById('sw-display').textContent = (swElapsedMs / 1000).toFixed(2) + ' 秒';
+      }, 50);
+    } else {
+      swRunning = false;
+      clearInterval(swTimer);
+      swElapsedMs = Date.now() - swStartTs;
+      const secs = (swElapsedMs / 1000).toFixed(2);
+      document.getElementById('sw-display').textContent = secs + ' 秒';
+      document.getElementById('m-sec').value = secs;
+      btn.textContent = '繼續計時';
+      btn.className = 'sw-btn sw-start';
+      syncAllClearButtons();
+      updateInspectionLive();
+    }
+  }
+
+  function resetStopwatch() {
+    swRunning = false;
+    clearInterval(swTimer);
+    swElapsedMs = 0;
+    document.getElementById('sw-display').textContent = '0.00 秒';
+    document.getElementById('m-sec').value = '';
+    const btn = document.getElementById('sw-toggle-btn');
+    btn.textContent = '開始計時';
+    btn.className = 'sw-btn sw-start';
+    syncAllClearButtons();
+    updateInspectionLive();
+  }
+
+  function updateInspectionLive() {
+    clearError('insp-error-box');
+    const kh = parseOptionalNumber('m-kh');
+    const pfRaw = parseOptionalNumber('p-pf');
+    const multRaw = parseOptionalNumber('p-mult');
+    const pf = (pfRaw !== null && !isNaN(pfRaw) && pfRaw > 0 && pfRaw <= 1) ? pfRaw : 1.0;
+    const mult = (multRaw !== null && !isNaN(multRaw) && multRaw > 0) ? multRaw : 1.0;
+    const clampSide = document.getElementById('p-clamp-side').value;
+
+    document.getElementById('clamp-side-wrap').classList.toggle('hidden', mult <= 1);
+    document.getElementById('insp-adv-summary').textContent =
+      `⚙️ 進階設定（功因 PF: ${pf.toFixed(2)} ｜ 倍率: ${mult}x）`;
+
+    const theoryEl = document.getElementById('insp-theory-card');
+    const errCardEl = document.getElementById('insp-error-card');
+
+    if (kh === null || isNaN(kh) || kh <= 0) {
+      theoryEl.className = 'theory-muted';
+      theoryEl.innerHTML = '請輸入大於 0 的<b>電表常數 Kh</b>（常見 7.2）。';
+      errCardEl.style.display = 'none';
+      return;
+    }
+    if (pfRaw !== null && (isNaN(pfRaw) || pfRaw <= 0 || pfRaw > 1)) {
+      showError('功率因數 PF 必須介於 0.01 ～ 1.00 之間。', 'insp-error-box');
+      errCardEl.style.display = 'none';
+      return;
+    }
+
+    const baseS = computeClampPowerKva();
+    if (baseS === null) {
+      theoryEl.className = 'theory-muted';
+      theoryEl.innerHTML = '請輸入上方的 <b>勾表電流</b>，系統將自動算出量測功率與<b>理論轉 1 圈標準秒數</b>。';
+      errCardEl.style.display = 'none';
+      return;
+    }
+
+    const measuredKw = baseS * pf;
+    const meterSideKw = (mult > 1 && clampSide === 'primary') ? (measuredKw / mult) : measuredKw;
+    const totalLoadKw = (mult > 1 && clampSide === 'primary') ? measuredKw : (measuredKw * mult);
+
+    // 轉 1 圈理論秒數：t1 = (3600 × Kh) / (表側實功 W)
+    const t1 = (3600 * kh) / (meterSideKw * 1000);
+
+    theoryEl.className = 'theory-card';
+    theoryEl.innerHTML = `
+      <div style="font-size:13px;font-weight:700;color:#166534;">⏱️ 理論轉 1 圈標準時間</div>
+      <div class="theory-big">${t1.toFixed(2)} <span style="font-size:15px;font-weight:600;color:#475569;">秒/圈</span></div>
+      <div class="theory-sub">
+        量測功率：<b>${totalLoadKw.toFixed(3)} kW</b>（${Math.round(totalLoadKw * 1000).toLocaleString()} W）
+        ${mult > 1 ? `<br><span style="font-size:11.5px;color:#64748b;">表側實功 ${meterSideKw.toFixed(3)} kW ｜ 倍率 ${mult}x</span>` : ''}
+      </div>
+      <div class="ref-grid">
+        <button type="button" class="ref-chip" onclick="setValAndUpdate('m-rev', 1)">1 圈<b>${t1.toFixed(1)}秒</b></button>
+        <button type="button" class="ref-chip" onclick="setValAndUpdate('m-rev', 3)">3 圈<b>${(t1 * 3).toFixed(1)}秒</b></button>
+        <button type="button" class="ref-chip" onclick="setValAndUpdate('m-rev', 5)">5 圈<b>${(t1 * 5).toFixed(1)}秒</b></button>
+        <button type="button" class="ref-chip" onclick="setValAndUpdate('m-rev', 10)">10 圈<b>${(t1 * 10).toFixed(1)}秒</b></button>
+      </div>
+    `;
+
+    // 步驟 3：比對實測秒數與誤差
+    const rev = parseOptionalNumber('m-rev');
+    const sec = parseOptionalNumber('m-sec');
+    if (rev === null || isNaN(rev) || rev <= 0 || sec === null || isNaN(sec) || sec <= 0) {
+      errCardEl.style.display = 'none';
+      return;
+    }
+
+    const tTheoryN = t1 * rev;
+    // 相對誤差% = (理論秒數 - 實測秒數) / 實測秒數 × 100%（等價於 (表推實功 - 量測實功) / 量測實功）
+    const errPct = ((tTheoryN - sec) / sec) * 100;
+    const absErr = Math.abs(errPct);
+    const pMeterTotalKw = ((3600 * kh * rev) / (sec * 1000)) * mult;
+
+    let dirLabel = '精準相符';
+    if (errPct > 0.005) dirLabel = '偏快';
+    else if (errPct < -0.005) dirLabel = '偏慢';
+
+    let badgeCls = 'st-ok';
+    let badgeText = `✅ 正常（±2% 內・${dirLabel}）`;
+    if (absErr > 4) {
+      badgeCls = 'st-bad';
+      badgeText = `🚨 ${dirLabel}（逾 ±4% 建議複檢）`;
+    } else if (absErr > 2) {
+      badgeCls = 'st-warn';
+      badgeText = `⚠️ ${dirLabel}（±2%～4% 留意）`;
+    }
+
+    const sign = errPct >= 0 ? '+' : '';
+    errCardEl.style.display = 'block';
+    errCardEl.innerHTML = `
+      <div class="card-header">
+        <div class="card-title">📊 實測誤差比對結果（測 ${rev} 圈）</div>
+        <div class="card-price" style="font-size:32px;">${sign}${errPct.toFixed(2)}<span class="price-unit">%</span></div>
+        <span class="status-badge ${badgeCls}">${badgeText}</span>
+      </div>
+      <div class="info-box">
+        <div class="row"><span>理論 ${rev} 圈應花時間</span><span>${tTheoryN.toFixed(2)} 秒</span></div>
+        <div class="row"><span>現場實測 ${rev} 圈時間</span><span><b>${sec.toFixed(2)} 秒</b></span></div>
+        <div class="row"><span>電表推算實功</span><span>${pMeterTotalKw.toFixed(3)} kW</span></div>
+        <div class="row"><span>勾表量測實功</span><span>${totalLoadKw.toFixed(3)} kW</span></div>
+      </div>
+      <div class="formula-box">
+        公式：t₁ = (3600 × Kh) ÷ P表側(W)；誤差% = (t理論 − t實測) ÷ t實測 × 100%
+      </div>
+    `;
+  }
+
   // 初始化執行
   initDefaultDates();
+  renderProgRates();
+  renderTouCards();
+  renderPhaseInputs();
+  enhanceClearableInputs(document);
+  updateInspectionLive();
+  applyUrlModeParam();
   initLiff();
 </script>
 </body>
